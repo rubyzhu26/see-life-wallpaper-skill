@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Sacramento&family=Playfair+Display:ital,wght@1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Noto+Serif+SC:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.wallpaper {
+  width: 1264px;
+  height: 2780px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px;
+  background: #FFFCF5;
+}
+
+/* 意象插图区域 - 占上半部分 */
+.illustration {
+  position: absolute;
+  top: 280px;
+  left: 0;
+  right: 0;
+  height: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.illustration svg {
+  width: 900px;
+  height: 900px;
+  opacity: 0.85;
+}
+
+/* 氛围光 */
+.glow {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.12;
+  background: #E8820A;
+}
+
+/* 文字内容区 */
+.content {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 180px;
+}
+
+.en-script {
+  font-family: 'Sacramento', cursive;
+  font-size: 72px;
+  color: #E8820A;
+  opacity: 0.7;
+  margin-bottom: 50px;
+}
+
+.user-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 4px;
+  color: #1A1408;
+  max-width: 1000px;
+}
+
+.quote-block {
+  margin-top: 70px;
+}
+.quote {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 1.8;
+  letter-spacing: 2px;
+  color: rgba(180,100,10,0.5);
+}
+.quote-author {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-style: italic;
+  margin-top: 20px;
+  color: rgba(180,100,10,0.4);
+}
+
+.meta {
+  margin-top: 60px;
+}
+.meta-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 3px;
+  color: rgba(232,130,10,0.45);
+}
+
+.brand {
+  position: absolute;
+  bottom: 90px;
+  left: 120px;
+  right: 120px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand-en {
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: rgba(232,130,10,0.25);
+}
+.brand-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px;
+  font-weight: 200;
+  letter-spacing: 8px;
+  color: rgba(232,130,10,0.25);
+}
+</style>
+</head>
+<body>
+<div class="wallpaper">
+  <div class="glow"></div>
+  
+  <!-- 意象插图 -->
+  <div class="illustration">
+    <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 太阳/热 - 大圆 + 光芒 -->
+      <circle cx="250" cy="180" r="70" fill="#F5C26B" opacity="0.3"/>
+      <circle cx="250" cy="180" r="50" fill="#E8A030" opacity="0.2"/>
+      <!-- 热浪线条 -->
+      <path d="M 100 260 Q 150 245 200 260 Q 250 275 300 260 Q 350 245 400 260" stroke="#E8A030" stroke-width="2" opacity="0.3" fill="none"/>
+      <path d="M 80 290 Q 140 275 200 290 Q 260 305 320 290 Q 380 275 420 290" stroke="#E8A030" stroke-width="1.5" opacity="0.2" fill="none"/>
+      
+      <!-- 水滴 -->
+      <path d="M 250 340 Q 250 310 270 330 Q 285 345 275 365 Q 265 385 250 385 Q 235 385 225 365 Q 215 345 230 330 Q 250 310 250 340 Z" fill="#7BBEDB" opacity="0.35"/>
+      <circle cx="252" cy="355" r="8" fill="#A8DBF0" opacity="0.3"/>
+      
+      <!-- 面条/曲线 - 代表意大利面 -->
+      <path d="M 150 400 Q 180 380 210 405 Q 240 430 270 400 Q 300 370 330 400 Q 360 430 380 410" stroke="#D4956A" stroke-width="2.5" opacity="0.4" fill="none" stroke-linecap="round"/>
+      <path d="M 140 430 Q 175 410 210 435 Q 245 460 280 430 Q 315 400 350 430 Q 370 448 390 435" stroke="#C8843A" stroke-width="2" opacity="0.3" fill="none" stroke-linecap="round"/>
+      <path d="M 160 455 Q 195 440 225 458 Q 255 476 285 455 Q 315 434 345 458 Q 365 472 380 462" stroke="#D4956A" stroke-width="1.5" opacity="0.25" fill="none" stroke-linecap="round"/>
+      
+      <!-- 小圆点装饰 - 幸福的气泡感 -->
+      <circle cx="130" cy="200" r="4" fill="#E8A030" opacity="0.2"/>
+      <circle cx="370" cy="220" r="3" fill="#E8A030" opacity="0.15"/>
+      <circle cx="160" cy="320" r="5" fill="#7BBEDB" opacity="0.2"/>
+      <circle cx="350" cy="340" r="3.5" fill="#7BBEDB" opacity="0.15"/>
+      <circle cx="400" cy="280" r="3" fill="#E8A030" opacity="0.15"/>
+      <circle cx="100" cy="380" r="3" fill="#D4956A" opacity="0.2"/>
+    </svg>
+  </div>
+  
+  <div class="content">
+    <div class="en-script">Something I tasted</div>
+    <div class="user-text">意大利面很好吃<br>天很热<br>车上的水很幸福</div>
+    <div class="quote-block">
+      <div class="quote">四方食事，不过一碗人间烟火。</div>
+      <div class="quote-author">—— 汪曾祺</div>
+    </div>
+    <div class="meta">
+      <span class="meta-text">味觉 · Jun 17</span>
+    </div>
+  </div>
+
+  <div class="brand">
+    <span class="brand-en">See Life</span>
+    <span class="brand-cn">看见生活</span>
+  </div>
+</div>
+</body>
+</html>

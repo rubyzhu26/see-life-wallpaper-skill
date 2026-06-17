@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.wallpaper {
+  width: 1290px;
+  height: 2796px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px;
+  font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+/* 听觉：波纹、涟漪 */
+.wallpaper.warm {
+  background: #FBF7F0;
+}
+.wallpaper.cool {
+  background: #F0F6FB;
+}
+.wallpaper.neutral {
+  background: #F5F4F1;
+}
+
+/* 涟漪圆环 */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid;
+  opacity: 0.06;
+}
+.ripple-1 { width: 300px; height: 300px; top: 25%; left: 50%; transform: translateX(-50%); }
+.ripple-2 { width: 500px; height: 500px; top: 18%; left: 50%; transform: translateX(-50%); }
+.ripple-3 { width: 700px; height: 700px; top: 11%; left: 50%; transform: translateX(-50%); }
+.ripple-4 { width: 900px; height: 900px; top: 4%; left: 50%; transform: translateX(-50%); }
+.ripple-5 { width: 1100px; height: 1100px; top: -3%; left: 50%; transform: translateX(-50%); }
+.ripple-6 { width: 1300px; height: 1300px; top: -10%; left: 50%; transform: translateX(-50%); }
+
+.wallpaper.warm .ripple { border-color: #C8956A; }
+.wallpaper.cool .ripple { border-color: #6A9CB8; }
+.wallpaper.neutral .ripple { border-color: #A09888; }
+
+/* 中心点 */
+.center-dot {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  opacity: 0.2;
+}
+.wallpaper.warm .center-dot { background: #C8956A; }
+.wallpaper.cool .center-dot { background: #6A9CB8; }
+.wallpaper.neutral .center-dot { background: #A09888; }
+
+/* 内容 */
+.content {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 200px;
+}
+
+.sense-icon {
+  font-size: 48px;
+  margin-bottom: 60px;
+  opacity: 0.5;
+}
+
+.sense-label {
+  font-size: 30px;
+  letter-spacing: 8px;
+  margin-bottom: 40px;
+  opacity: 0.35;
+}
+.wallpaper.warm .sense-label { color: #8B6914; }
+.wallpaper.cool .sense-label { color: #4A7A8F; }
+.wallpaper.neutral .sense-label { color: #7A7168; }
+
+.user-text {
+  font-size: 56px;
+  line-height: 1.9;
+  font-weight: 300;
+  letter-spacing: 2px;
+  max-width: 1000px;
+}
+.wallpaper.warm .user-text { color: #3D2E1F; }
+.wallpaper.cool .user-text { color: #1F3D4A; }
+.wallpaper.neutral .user-text { color: #3D3832; }
+
+.date {
+  margin-top: 80px;
+  font-size: 28px;
+  letter-spacing: 4px;
+  opacity: 0.25;
+}
+.wallpaper.warm .date { color: #8B6914; }
+.wallpaper.cool .date { color: #4A7A8F; }
+.wallpaper.neutral .date { color: #7A7168; }
+
+.brand {
+  position: absolute;
+  bottom: 100px;
+  left: 120px;
+  font-size: 24px;
+  letter-spacing: 6px;
+  opacity: 0.18;
+}
+.wallpaper.warm .brand { color: #8B6914; }
+.wallpaper.cool .brand { color: #4A7A8F; }
+.wallpaper.neutral .brand { color: #7A7168; }
+</style>
+</head>
+<body>
+<div class="wallpaper cool">
+  <div class="ripple ripple-1"></div>
+  <div class="ripple ripple-2"></div>
+  <div class="ripple ripple-3"></div>
+  <div class="ripple ripple-4"></div>
+  <div class="ripple ripple-5"></div>
+  <div class="ripple ripple-6"></div>
+  <div class="center-dot"></div>
+  
+  <div class="content">
+    <div class="sense-icon">👂</div>
+    <div class="sense-label">听觉 · SOUND</div>
+    <div class="user-text">{{CONTENT}}</div>
+    <div class="date">{{DATE}}</div>
+  </div>
+
+  <div class="brand">看见生活</div>
+</div>
+</body>
+</html>

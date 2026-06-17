@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.wallpaper {
+  width: 1290px;
+  height: 2796px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px;
+  font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+/* 味觉：液态色彩、柔和饱和 */
+.wallpaper.warm {
+  background: linear-gradient(170deg, #FDF8F0 0%, #FEF0E0 50%, #FCE8D0 100%);
+}
+.wallpaper.cool {
+  background: linear-gradient(170deg, #F0F8F4 0%, #E0F4EC 50%, #D0EEE4 100%);
+}
+.wallpaper.neutral {
+  background: linear-gradient(170deg, #F8F6F2 0%, #F0ECE6 50%, #E8E2DA 100%);
+}
+
+/* 液态有机形状 */
+.blob {
+  position: absolute;
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  filter: blur(40px);
+}
+.blob-1 {
+  width: 500px; height: 450px;
+  top: 15%; left: 10%;
+  opacity: 0.1;
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+}
+.blob-2 {
+  width: 350px; height: 400px;
+  top: 35%; right: 5%;
+  opacity: 0.08;
+  border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%;
+}
+.blob-3 {
+  width: 450px; height: 350px;
+  top: 55%; left: 20%;
+  opacity: 0.06;
+  border-radius: 30% 70% 60% 40% / 60% 40% 50% 50%;
+}
+
+.wallpaper.warm .blob { background: #E8A060; }
+.wallpaper.cool .blob { background: #60C8A0; }
+.wallpaper.neutral .blob { background: #C0A880; }
+
+/* 内容 */
+.content {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 200px;
+}
+
+.sense-icon {
+  font-size: 48px;
+  margin-bottom: 60px;
+  opacity: 0.5;
+}
+
+.sense-label {
+  font-size: 30px;
+  letter-spacing: 8px;
+  margin-bottom: 40px;
+  opacity: 0.35;
+}
+.wallpaper.warm .sense-label { color: #9E6A20; }
+.wallpaper.cool .sense-label { color: #2A8A6A; }
+.wallpaper.neutral .sense-label { color: #7A6A50; }
+
+.user-text {
+  font-size: 56px;
+  line-height: 1.9;
+  font-weight: 300;
+  letter-spacing: 2px;
+  max-width: 1000px;
+}
+.wallpaper.warm .user-text { color: #3D2A14; }
+.wallpaper.cool .user-text { color: #143D2A; }
+.wallpaper.neutral .user-text { color: #3D3528; }
+
+.date {
+  margin-top: 80px;
+  font-size: 28px;
+  letter-spacing: 4px;
+  opacity: 0.25;
+}
+.wallpaper.warm .date { color: #9E6A20; }
+.wallpaper.cool .date { color: #2A8A6A; }
+.wallpaper.neutral .date { color: #7A6A50; }
+
+.brand {
+  position: absolute;
+  bottom: 100px;
+  left: 120px;
+  font-size: 24px;
+  letter-spacing: 6px;
+  opacity: 0.18;
+}
+.wallpaper.warm .brand { color: #9E6A20; }
+.wallpaper.cool .brand { color: #2A8A6A; }
+.wallpaper.neutral .brand { color: #7A6A50; }
+</style>
+</head>
+<body>
+<div class="wallpaper warm">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  
+  <div class="content">
+    <div class="sense-icon">👅</div>
+    <div class="sense-label">味觉 · TASTE</div>
+    <div class="user-text">{{CONTENT}}</div>
+    <div class="date">{{DATE}}</div>
+  </div>
+
+  <div class="brand">看见生活</div>
+</div>
+</body>
+</html>

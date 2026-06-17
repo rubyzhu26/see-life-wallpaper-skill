@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.wallpaper {
+  width: 1290px;
+  height: 2796px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 120px;
+  font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+/* 嗅觉：极简，大面积留白 */
+.wallpaper.warm {
+  background: #FDFBF8;
+}
+.wallpaper.cool {
+  background: #F8FBFD;
+}
+.wallpaper.neutral {
+  background: #FBFAF8;
+}
+
+/* 烟雾弥散效果 */
+.mist {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+}
+.mist-1 {
+  width: 800px; height: 800px;
+  top: 20%; left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.06;
+}
+.mist-2 {
+  width: 400px; height: 600px;
+  top: 35%; left: 30%;
+  opacity: 0.04;
+}
+
+.wallpaper.warm .mist { background: #D4956A; }
+.wallpaper.cool .mist { background: #7BA7BC; }
+.wallpaper.neutral .mist { background: #B8AFA6; }
+
+/* 内容：居中、极简 */
+.content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 900px;
+}
+
+.sense-icon {
+  font-size: 56px;
+  margin-bottom: 80px;
+  opacity: 0.4;
+}
+
+.user-text {
+  font-size: 54px;
+  line-height: 2.0;
+  font-weight: 200;
+  letter-spacing: 4px;
+}
+.wallpaper.warm .user-text { color: #5C4A3A; }
+.wallpaper.cool .user-text { color: #3A5C6A; }
+.wallpaper.neutral .user-text { color: #5C5549; }
+
+.hint {
+  margin-top: 100px;
+  font-size: 26px;
+  letter-spacing: 6px;
+  opacity: 0.2;
+}
+.wallpaper.warm .hint { color: #8B6914; }
+.wallpaper.cool .hint { color: #4A7A8F; }
+.wallpaper.neutral .hint { color: #7A7168; }
+
+.date {
+  margin-top: 40px;
+  font-size: 26px;
+  letter-spacing: 4px;
+  opacity: 0.2;
+}
+.wallpaper.warm .date { color: #8B6914; }
+.wallpaper.cool .date { color: #4A7A8F; }
+.wallpaper.neutral .date { color: #7A7168; }
+
+.brand {
+  position: absolute;
+  bottom: 100px;
+  font-size: 24px;
+  letter-spacing: 6px;
+  opacity: 0.15;
+}
+.wallpaper.warm .brand { color: #8B6914; }
+.wallpaper.cool .brand { color: #4A7A8F; }
+.wallpaper.neutral .brand { color: #7A7168; }
+</style>
+</head>
+<body>
+<div class="wallpaper warm">
+  <div class="mist mist-1"></div>
+  <div class="mist mist-2"></div>
+  
+  <div class="content">
+    <div class="sense-icon">👃</div>
+    <div class="user-text">{{CONTENT}}</div>
+    <div class="hint">气味只存在于你所在的地方</div>
+    <div class="date">嗅觉 · {{DATE}}</div>
+  </div>
+
+  <div class="brand">看见生活</div>
+</div>
+</body>
+</html>

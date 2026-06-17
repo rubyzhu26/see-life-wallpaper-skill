@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.wallpaper {
+  width: 1290px;
+  height: 2796px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px;
+  font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+/* 视觉：光影、景深感 */
+.wallpaper.warm {
+  background: linear-gradient(180deg, #FEF9F0 0%, #FDF2E3 30%, #F5E1C8 70%, #EDD5B5 100%);
+}
+.wallpaper.cool {
+  background: linear-gradient(180deg, #F0F7FC 0%, #E3F0F8 30%, #C8DFF0 70%, #B5D3E8 100%);
+}
+.wallpaper.neutral {
+  background: linear-gradient(180deg, #F7F5F2 0%, #EFECE7 30%, #E3DED6 70%, #D8D2C8 100%);
+}
+
+/* 光斑效果 */
+.light-spot {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+.light-1 {
+  width: 500px; height: 500px;
+  top: 10%; right: 10%;
+  opacity: 0.2;
+}
+.light-2 {
+  width: 300px; height: 300px;
+  top: 30%; left: 15%;
+  opacity: 0.15;
+}
+.light-3 {
+  width: 200px; height: 200px;
+  top: 50%; right: 30%;
+  opacity: 0.1;
+}
+.light-4 {
+  width: 400px; height: 400px;
+  top: 60%; left: 5%;
+  opacity: 0.08;
+}
+
+.wallpaper.warm .light-spot { background: #FFD89E; }
+.wallpaper.cool .light-spot { background: #9EC8E8; }
+.wallpaper.neutral .light-spot { background: #C8BFB0; }
+
+/* 内容 */
+.content {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 200px;
+}
+
+.sense-icon {
+  font-size: 48px;
+  margin-bottom: 60px;
+  opacity: 0.5;
+}
+
+.sense-label {
+  font-size: 30px;
+  letter-spacing: 8px;
+  margin-bottom: 40px;
+  opacity: 0.35;
+}
+.wallpaper.warm .sense-label { color: #9E7A30; }
+.wallpaper.cool .sense-label { color: #4A7A8F; }
+.wallpaper.neutral .sense-label { color: #7A7168; }
+
+.user-text {
+  font-size: 56px;
+  line-height: 1.9;
+  font-weight: 300;
+  letter-spacing: 2px;
+  max-width: 1000px;
+}
+.wallpaper.warm .user-text { color: #3D3020; }
+.wallpaper.cool .user-text { color: #203D4A; }
+.wallpaper.neutral .user-text { color: #3D3832; }
+
+.date {
+  margin-top: 80px;
+  font-size: 28px;
+  letter-spacing: 4px;
+  opacity: 0.25;
+}
+.wallpaper.warm .date { color: #9E7A30; }
+.wallpaper.cool .date { color: #4A7A8F; }
+.wallpaper.neutral .date { color: #7A7168; }
+
+.breath-line {
+  position: absolute;
+  bottom: 160px;
+  left: 120px;
+  width: 80px;
+  height: 1px;
+  opacity: 0.15;
+}
+.wallpaper.warm .breath-line { background: #9E7A30; }
+.wallpaper.cool .breath-line { background: #4A7A8F; }
+.wallpaper.neutral .breath-line { background: #7A7168; }
+
+.brand {
+  position: absolute;
+  bottom: 100px;
+  left: 120px;
+  font-size: 24px;
+  letter-spacing: 6px;
+  opacity: 0.18;
+}
+.wallpaper.warm .brand { color: #9E7A30; }
+.wallpaper.cool .brand { color: #4A7A8F; }
+.wallpaper.neutral .brand { color: #7A7168; }
+</style>
+</head>
+<body>
+<div class="wallpaper warm">
+  <div class="light-spot light-1"></div>
+  <div class="light-spot light-2"></div>
+  <div class="light-spot light-3"></div>
+  <div class="light-spot light-4"></div>
+  
+  <div class="content">
+    <div class="sense-icon">👁</div>
+    <div class="sense-label">视觉 · SIGHT</div>
+    <div class="user-text">{{CONTENT}}</div>
+    <div class="date">{{DATE}}</div>
+  </div>
+
+  <div class="breath-line"></div>
+  <div class="brand">看见生活</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.wallpaper {
+  width: 1290px;
+  height: 2796px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 130px;
+}
+
+/* ===== 暖色：琥珀/焦糖调 ===== */
+.wallpaper.warm {
+  background: #2C2016;
+}
+.wallpaper.warm .accent-block {
+  background: linear-gradient(135deg, #C8843A 0%, #E8A855 100%);
+}
+.wallpaper.warm .user-text { color: #F5EBDD; }
+.wallpaper.warm .en-sense { color: #C8843A; }
+.wallpaper.warm .meta-text { color: rgba(245,235,221,0.4); }
+.wallpaper.warm .brand-text { color: rgba(200,132,58,0.3); }
+
+/* ===== 冷色：深蓝/雾蓝调 ===== */
+.wallpaper.cool {
+  background: #141E2A;
+}
+.wallpaper.cool .accent-block {
+  background: linear-gradient(135deg, #4A8DB8 0%, #6BB5D8 100%);
+}
+.wallpaper.cool .user-text { color: #E8F0F5; }
+.wallpaper.cool .en-sense { color: #6BB5D8; }
+.wallpaper.cool .meta-text { color: rgba(232,240,245,0.4); }
+.wallpaper.cool .brand-text { color: rgba(107,181,216,0.3); }
+
+/* ===== 中性：深灰/暖白调 ===== */
+.wallpaper.neutral {
+  background: #1E1C18;
+}
+.wallpaper.neutral .accent-block {
+  background: linear-gradient(135deg, #A89070 0%, #C8AE90 100%);
+}
+.wallpaper.neutral .user-text { color: #F0EBE3; }
+.wallpaper.neutral .en-sense { color: #C8AE90; }
+.wallpaper.neutral .meta-text { color: rgba(240,235,227,0.4); }
+.wallpaper.neutral .brand-text { color: rgba(200,174,144,0.3); }
+
+/* ===== 奶白暖底 ===== */
+.wallpaper.cream {
+  background: #FAF5EE;
+}
+.wallpaper.cream .accent-block {
+  background: linear-gradient(135deg, #D4764A 0%, #E89560 100%);
+}
+.wallpaper.cream .user-text { color: #1A1210; }
+.wallpaper.cream .en-sense { color: #D4764A; }
+.wallpaper.cream .meta-text { color: rgba(26,18,16,0.35); }
+.wallpaper.cream .brand-text { color: rgba(212,118,74,0.35); }
+
+/* ===== 色块装饰 ===== */
+.accent-block {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 45%;
+  height: 55%;
+  opacity: 0.12;
+  filter: blur(100px);
+}
+
+.accent-line {
+  position: absolute;
+  top: 320px;
+  left: 130px;
+  width: 100px;
+  height: 4px;
+  border-radius: 2px;
+}
+.wallpaper.warm .accent-line { background: #C8843A; }
+.wallpaper.cool .accent-line { background: #6BB5D8; }
+.wallpaper.neutral .accent-line { background: #C8AE90; }
+.wallpaper.cream .accent-line { background: #D4764A; }
+
+/* ===== 英文感官词 ===== */
+.en-sense {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin-bottom: 70px;
+  opacity: 0.8;
+}
+
+/* ===== 中文主文字 ===== */
+.user-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 88px;
+  line-height: 1.8;
+  font-weight: 400;
+  letter-spacing: 6px;
+  max-width: 1050px;
+}
+
+/* ===== 底部信息 ===== */
+.meta {
+  margin-top: 100px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.meta-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+.meta-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 4px;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  opacity: 0.4;
+}
+.wallpaper.warm .dot { background: #C8843A; }
+.wallpaper.cool .dot { background: #6BB5D8; }
+.wallpaper.neutral .dot { background: #C8AE90; }
+.wallpaper.cream .dot { background: #D4764A; }
+
+/* ===== 品牌 ===== */
+.brand {
+  position: absolute;
+  bottom: 100px;
+  left: 130px;
+  right: 130px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-style: italic;
+  letter-spacing: 3px;
+}
+.brand-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 8px;
+}
+</style>
+</head>
+<body>
+<div class="wallpaper {{THEME}}">
+  <div class="accent-block"></div>
+  <div class="accent-line"></div>
+  
+  <div class="content">
+    <div class="en-sense">{{EN_SENSE}}</div>
+    <div class="user-text">{{CONTENT}}</div>
+    <div class="meta">
+      <span class="meta-text">{{DATE}}</span>
+      <span class="dot"></span>
+      <span class="meta-cn meta-text">{{SENSE_CN}}</span>
+    </div>
+  </div>
+
+  <div class="brand">
+    <span class="brand-text">See Life</span>
+    <span class="brand-cn brand-text">看见生活</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Sacramento&family=Tangerine:wght@400;700&family=Noto+Serif+SC:wght@300;400;500;600&family=Ma+Shan+Zheng&family=Liu+Jian+Mao+Cao&family=Long+Cang&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.wallpaper {
+  width: 1290px;
+  height: 2796px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 130px;
+}
+
+/* ===== 主题色 ===== */
+.wallpaper.warm {
+  background: #2C2016;
+}
+.wallpaper.cool {
+  background: #141E2A;
+}
+.wallpaper.neutral {
+  background: #1E1C18;
+}
+.wallpaper.cream {
+  background: #FAF5EE;
+}
+
+/* 氛围光 */
+.glow {
+  position: absolute;
+  width: 70%;
+  height: 50%;
+  top: 20%;
+  left: 15%;
+  border-radius: 50%;
+  filter: blur(150px);
+  opacity: 0.1;
+}
+.wallpaper.warm .glow { background: #C8843A; }
+.wallpaper.cool .glow { background: #4A8DB8; }
+.wallpaper.neutral .glow { background: #C8AE90; }
+.wallpaper.cream .glow { background: #D4764A; opacity: 0.06; }
+
+/* ===== 英文花体 ===== */
+.en-script {
+  font-size: 90px;
+  margin-bottom: 80px;
+  opacity: 0.7;
+  text-align: center;
+}
+/* 不同花体选择 */
+.font-pinyon { font-family: 'Pinyon Script', cursive; }
+.font-great-vibes { font-family: 'Great Vibes', cursive; }
+.font-sacramento { font-family: 'Sacramento', cursive; }
+.font-tangerine { font-family: 'Tangerine', cursive; font-size: 110px; font-weight: 700; }
+
+.wallpaper.warm .en-script { color: #C8843A; }
+.wallpaper.cool .en-script { color: #6BB5D8; }
+.wallpaper.neutral .en-script { color: #C8AE90; }
+.wallpaper.cream .en-script { color: #D4764A; }
+
+/* ===== 中文主文字 ===== */
+.user-text {
+  font-size: 82px;
+  line-height: 1.9;
+  letter-spacing: 5px;
+  text-align: center;
+  max-width: 1000px;
+}
+/* 中文字体选择 */
+.cn-serif { font-family: 'Noto Serif SC', serif; font-weight: 400; }
+.cn-calligraphy { font-family: 'Ma Shan Zheng', cursive; font-weight: 400; letter-spacing: 8px; }
+.cn-handwrite { font-family: 'Long Cang', cursive; font-weight: 400; }
+.cn-grass { font-family: 'Liu Jian Mao Cao', cursive; font-weight: 400; }
+
+.wallpaper.warm .user-text { color: #F5EBDD; }
+.wallpaper.cool .user-text { color: #E8F0F5; }
+.wallpaper.neutral .user-text { color: #F0EBE3; }
+.wallpaper.cream .user-text { color: #1A1210; }
+
+/* ===== 底部信息 ===== */
+.meta {
+  margin-top: 90px;
+  text-align: center;
+  opacity: 0.35;
+}
+.meta-text {
+  font-family: 'Sacramento', cursive;
+  font-size: 36px;
+}
+.wallpaper.warm .meta-text { color: #C8843A; }
+.wallpaper.cool .meta-text { color: #6BB5D8; }
+.wallpaper.neutral .meta-text { color: #C8AE90; }
+.wallpaper.cream .meta-text { color: #D4764A; }
+
+/* ===== 品牌 ===== */
+.brand {
+  position: absolute;
+  bottom: 100px;
+  left: 130px;
+  right: 130px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0.2;
+}
+.brand-en {
+  font-family: 'Great Vibes', cursive;
+  font-size: 36px;
+}
+.brand-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 8px;
+}
+.wallpaper.warm .brand-en, .wallpaper.warm .brand-cn { color: #C8843A; }
+.wallpaper.cool .brand-en, .wallpaper.cool .brand-cn { color: #6BB5D8; }
+.wallpaper.neutral .brand-en, .wallpaper.neutral .brand-cn { color: #C8AE90; }
+.wallpaper.cream .brand-en, .wallpaper.cream .brand-cn { color: #D4764A; }
+
+/* 装饰线 */
+.deco-line {
+  width: 1px;
+  height: 120px;
+  margin: 60px auto;
+  opacity: 0.15;
+}
+.wallpaper.warm .deco-line { background: #C8843A; }
+.wallpaper.cool .deco-line { background: #6BB5D8; }
+.wallpaper.neutral .deco-line { background: #C8AE90; }
+.wallpaper.cream .deco-line { background: #D4764A; }
+</style>
+</head>
+<body>
+<div class="wallpaper {{THEME}}">
+  <div class="glow"></div>
+  
+  <div class="en-script {{EN_FONT}}">{{EN_SENSE}}</div>
+  <div class="deco-line"></div>
+  <div class="user-text {{CN_FONT}}">{{CONTENT}}</div>
+  <div class="meta">
+    <span class="meta-text">{{SENSE_CN}} · {{DATE}}</span>
+  </div>
+
+  <div class="brand">
+    <span class="brand-en">See Life</span>
+    <span class="brand-cn">看见生活</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Sacramento&family=Tangerine:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+SC:wght@200;300;400;500;600&family=Ma+Shan+Zheng&family=Long+Cang&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.wallpaper {
+  width: 1290px;
+  height: 2796px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 130px;
+}
+
+/* ===== 🌅 温暖 ===== */
+.wallpaper.mood-warm { background: #2A1E12; }
+.wallpaper.mood-warm .glow {
+  background: radial-gradient(ellipse at 50% 40%, rgba(210,150,70,0.18) 0%, transparent 65%);
+}
+.wallpaper.mood-warm .en-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 88px;
+  color: #E8A855;
+  opacity: 0.75;
+}
+.wallpaper.mood-warm .user-text {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 400;
+  color: #F5E8D5;
+}
+.wallpaper.mood-warm .quote { color: rgba(232,168,85,0.55); }
+.wallpaper.mood-warm .quote-author { color: rgba(232,168,85,0.4); }
+.wallpaper.mood-warm .meta-text { color: rgba(232,168,85,0.4); }
+.wallpaper.mood-warm .brand-text { color: rgba(232,168,85,0.25); }
+.wallpaper.mood-warm .deco-line { background: #E8A855; }
+
+/* ===== 🌊 平静 ===== */
+.wallpaper.mood-calm { background: #F5F8FA; }
+.wallpaper.mood-calm .glow {
+  background: radial-gradient(ellipse at 50% 50%, rgba(140,180,210,0.1) 0%, transparent 60%);
+}
+.wallpaper.mood-calm .en-script {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 4px;
+  color: #7BA5BE;
+  opacity: 0.6;
+}
+.wallpaper.mood-calm .user-text {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  color: #2A3A45;
+}
+.wallpaper.mood-calm .quote { color: rgba(80,130,155,0.5); }
+.wallpaper.mood-calm .quote-author { color: rgba(80,130,155,0.4); }
+.wallpaper.mood-calm .meta-text { color: rgba(123,165,190,0.5); }
+.wallpaper.mood-calm .brand-text { color: rgba(123,165,190,0.3); }
+.wallpaper.mood-calm .deco-line { background: #7BA5BE; }
+
+/* ===== 🌙 思念 ===== */
+.wallpaper.mood-miss { background: #1A1520; }
+.wallpaper.mood-miss .glow {
+  background: radial-gradient(ellipse at 40% 35%, rgba(140,100,180,0.15) 0%, transparent 55%),
+              radial-gradient(ellipse at 65% 60%, rgba(80,100,160,0.1) 0%, transparent 50%);
+}
+.wallpaper.mood-miss .en-script {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 82px;
+  color: #B08CD8;
+  opacity: 0.7;
+}
+.wallpaper.mood-miss .user-text {
+  font-family: 'Long Cang', cursive;
+  font-weight: 400;
+  color: #E8E0F0;
+}
+.wallpaper.mood-miss .quote { color: rgba(176,140,216,0.5); }
+.wallpaper.mood-miss .quote-author { color: rgba(176,140,216,0.35); }
+.wallpaper.mood-miss .meta-text { color: rgba(176,140,216,0.4); }
+.wallpaper.mood-miss .brand-text { color: rgba(176,140,216,0.25); }
+.wallpaper.mood-miss .deco-line { background: #B08CD8; }
+
+/* ===== ⚡ 明亮 ===== */
+.wallpaper.mood-bright { background: #FFFCF5; }
+.wallpaper.mood-bright .glow {
+  background: radial-gradient(ellipse at 60% 30%, rgba(255,180,60,0.1) 0%, transparent 55%);
+}
+.wallpaper.mood-bright .en-script {
+  font-family: 'Sacramento', cursive;
+  font-size: 92px;
+  color: #E8820A;
+  opacity: 0.75;
+}
+.wallpaper.mood-bright .user-text {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 500;
+  color: #1A1408;
+}
+.wallpaper.mood-bright .quote { color: rgba(180,100,10,0.5); }
+.wallpaper.mood-bright .quote-author { color: rgba(180,100,10,0.4); }
+.wallpaper.mood-bright .meta-text { color: rgba(232,130,10,0.5); }
+.wallpaper.mood-bright .brand-text { color: rgba(232,130,10,0.3); }
+.wallpaper.mood-bright .deco-line { background: #E8820A; }
+
+/* ===== 🍂 孤独 ===== */
+.wallpaper.mood-alone { background: #18181A; }
+.wallpaper.mood-alone .glow {
+  background: radial-gradient(ellipse at 50% 45%, rgba(160,155,148,0.08) 0%, transparent 55%);
+}
+.wallpaper.mood-alone .en-script {
+  font-family: 'Tangerine', cursive;
+  font-size: 100px;
+  font-weight: 700;
+  color: #8A8580;
+  opacity: 0.5;
+}
+.wallpaper.mood-alone .user-text {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 200;
+  color: #D0CBC5;
+}
+.wallpaper.mood-alone .quote { color: rgba(160,155,148,0.45); }
+.wallpaper.mood-alone .quote-author { color: rgba(160,155,148,0.35); }
+.wallpaper.mood-alone .meta-text { color: rgba(160,155,148,0.35); }
+.wallpaper.mood-alone .brand-text { color: rgba(160,155,148,0.2); }
+.wallpaper.mood-alone .deco-line { background: #8A8580; }
+
+/* ===== 🔥 力量 ===== */
+.wallpaper.mood-power { background: #0E0C08; }
+.wallpaper.mood-power .glow {
+  background: radial-gradient(ellipse at 50% 45%, rgba(200,160,60,0.12) 0%, transparent 50%);
+}
+.wallpaper.mood-power .en-script {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 3px;
+  color: #D4A840;
+  opacity: 0.8;
+}
+.wallpaper.mood-power .user-text {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-weight: 400;
+  color: #F5EDD5;
+}
+.wallpaper.mood-power .quote { color: rgba(212,168,64,0.55); }
+.wallpaper.mood-power .quote-author { color: rgba(212,168,64,0.4); }
+.wallpaper.mood-power .meta-text { color: rgba(212,168,64,0.45); }
+.wallpaper.mood-power .brand-text { color: rgba(212,168,64,0.25); }
+.wallpaper.mood-power .deco-line { background: #D4A840; }
+
+/* ===== 通用样式 ===== */
+.glow {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 1020px;
+}
+
+.en-script {
+  margin-bottom: 50px;
+}
+
+.deco-line {
+  width: 1px;
+  height: 80px;
+  margin: 0 auto 50px;
+  opacity: 0.2;
+}
+
+.user-text {
+  font-size: 78px;
+  line-height: 1.9;
+  letter-spacing: 5px;
+}
+
+/* 诗人引言 */
+.quote-block {
+  margin-top: 80px;
+  padding-top: 50px;
+  position: relative;
+}
+.quote-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 1px;
+  opacity: 0.15;
+}
+.wallpaper.mood-warm .quote-block::before { background: #E8A855; }
+.wallpaper.mood-calm .quote-block::before { background: #7BA5BE; }
+.wallpaper.mood-miss .quote-block::before { background: #B08CD8; }
+.wallpaper.mood-bright .quote-block::before { background: #E8820A; }
+.wallpaper.mood-alone .quote-block::before { background: #8A8580; }
+.wallpaper.mood-power .quote-block::before { background: #D4A840; }
+
+.quote {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 1.8;
+  letter-spacing: 2px;
+}
+
+.quote-author {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-style: italic;
+  margin-top: 24px;
+  letter-spacing: 2px;
+}
+
+.meta {
+  margin-top: 70px;
+}
+.meta-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 3px;
+}
+
+.brand {
+  position: absolute;
+  bottom: 100px;
+  left: 130px;
+  right: 130px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand-en {
+  font-family: 'Great Vibes', cursive;
+  font-size: 34px;
+}
+.brand-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 24px;
+  font-weight: 200;
+  letter-spacing: 8px;
+}
+</style>
+</head>
+<body>
+<div class="wallpaper {{MOOD}}">
+  <div class="glow"></div>
+  
+  <div class="content">
+    <div class="en-script">{{EN_SENSE}}</div>
+    <div class="deco-line"></div>
+    <div class="user-text">{{CONTENT}}</div>
+    <div class="quote-block">
+      <div class="quote">{{QUOTE}}</div>
+      <div class="quote-author">{{AUTHOR}}</div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <span class="meta-text">{{SENSE_CN}} · {{DATE}}</span>
+  </div>
+
+  <div class="brand">
+    <span class="brand-en brand-text">See Life</span>
+    <span class="brand-cn brand-text">看见生活</span>
+  </div>
+</div>
+</body>
+</html>

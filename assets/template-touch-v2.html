@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+SC:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.wallpaper {
+  width: 1290px;
+  height: 2796px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 140px;
+}
+
+/* 暖色 */
+.wallpaper.warm {
+  background: #FAF6F1;
+}
+.wallpaper.cool {
+  background: #F4F7FA;
+}
+.wallpaper.neutral {
+  background: #F6F5F2;
+}
+
+/* 极淡的氛围层 */
+.atmosphere {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+}
+.wallpaper.warm .atmosphere {
+  background: radial-gradient(ellipse at 70% 30%, rgba(218,190,155,0.08) 0%, transparent 60%);
+}
+.wallpaper.cool .atmosphere {
+  background: radial-gradient(ellipse at 30% 40%, rgba(155,190,218,0.08) 0%, transparent 60%);
+}
+.wallpaper.neutral .atmosphere {
+  background: radial-gradient(ellipse at 50% 35%, rgba(190,182,170,0.06) 0%, transparent 60%);
+}
+
+/* 内容 */
+.content {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 280px;
+}
+
+/* 英文：Cormorant Garamond - 优雅衬线体 */
+.en-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 6px;
+  margin-bottom: 50px;
+  opacity: 0.35;
+}
+.wallpaper.warm .en-label { color: #8B7355; }
+.wallpaper.cool .en-label { color: #55738B; }
+.wallpaper.neutral .en-label { color: #7B7368; }
+
+/* 中文主文字：Noto Serif SC - 优雅宋体 */
+.user-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 62px;
+  line-height: 2.1;
+  font-weight: 200;
+  letter-spacing: 4px;
+  max-width: 950px;
+}
+.wallpaper.warm .user-text { color: #2E2418; }
+.wallpaper.cool .user-text { color: #1A2A38; }
+.wallpaper.neutral .user-text { color: #2E2B26; }
+
+/* 日期 + 感官标签 */
+.meta {
+  margin-top: 90px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  opacity: 0.3;
+}
+.wallpaper.warm .date { color: #8B7355; }
+.wallpaper.cool .date { color: #55738B; }
+.wallpaper.neutral .date { color: #7B7368; }
+
+.divider-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  opacity: 0.2;
+}
+.wallpaper.warm .divider-dot { background: #8B7355; }
+.wallpaper.cool .divider-dot { background: #55738B; }
+.wallpaper.neutral .divider-dot { background: #7B7368; }
+
+.sense-tag {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 6px;
+  opacity: 0.3;
+}
+.wallpaper.warm .sense-tag { color: #8B7355; }
+.wallpaper.cool .sense-tag { color: #55738B; }
+.wallpaper.neutral .sense-tag { color: #7B7368; }
+
+/* 顶部细线 */
+.top-line {
+  position: absolute;
+  top: 180px;
+  left: 140px;
+  width: 60px;
+  height: 1px;
+  opacity: 0.12;
+}
+.wallpaper.warm .top-line { background: #8B7355; }
+.wallpaper.cool .top-line { background: #55738B; }
+.wallpaper.neutral .top-line { background: #7B7368; }
+
+/* 品牌 */
+.brand {
+  position: absolute;
+  bottom: 110px;
+  left: 140px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 4px;
+  opacity: 0.15;
+}
+.wallpaper.warm .brand { color: #8B7355; }
+.wallpaper.cool .brand { color: #55738B; }
+.wallpaper.neutral .brand { color: #7B7368; }
+
+.brand-cn {
+  position: absolute;
+  bottom: 108px;
+  right: 140px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px;
+  font-weight: 200;
+  letter-spacing: 8px;
+  opacity: 0.15;
+}
+.wallpaper.warm .brand-cn { color: #8B7355; }
+.wallpaper.cool .brand-cn { color: #55738B; }
+.wallpaper.neutral .brand-cn { color: #7B7368; }
+</style>
+</head>
+<body>
+<div class="wallpaper warm">
+  <div class="atmosphere"></div>
+  <div class="top-line"></div>
+  
+  <div class="content">
+    <div class="en-label">something I touched</div>
+    <div class="user-text">{{CONTENT}}</div>
+    <div class="meta">
+      <span class="date">{{DATE}}</span>
+      <span class="divider-dot"></span>
+      <span class="sense-tag">触觉</span>
+    </div>
+  </div>
+
+  <div class="brand">See Life</div>
+  <div class="brand-cn">看见生活</div>
+</div>
+</body>
+</html>
